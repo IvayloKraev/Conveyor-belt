@@ -1,3 +1,32 @@
+struct color{
+  int r; // red 0 to 255
+  int g; //green 0 to 255
+  int b; //blue 0 to 255
+};
+
+struct namedColor{
+  char name[16];
+  struct color RGB;
+  int id;  
+};
+
+struct namedColor RED = {
+  "Red",
+  {255, 0 , 0}
+  1
+}
+
+
+struct namedColor GREEN = {
+  "Green",
+  {0, 255, 0},
+  2
+}
+struct namedColor BLUE ={
+  "Blue",
+  {0, 0, 255},
+  3
+}
 // create struct for color
 // this struct should have :
 //      r,g and b values
