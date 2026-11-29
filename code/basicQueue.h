@@ -38,7 +38,11 @@ public:
     }
 
     bool getTail(int& item) const {
-        // Write correct getTail function
+        if(isEmpty()) {
+            return false;
+        }
+        item = data[tail];
+        return true;
     }
 
     size_t getSize() const {
@@ -58,4 +62,4 @@ private:
     int data[MAX_QUEUE_SIZE];
 };
 
-#endif
+#endifd
