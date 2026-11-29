@@ -1,9 +1,12 @@
-void setup() {
-  // put your setup code here, to run once:
+#include "colorSensor.h"
 
+ColorSensor cal(10, 11, 7, 6, 8);
+
+void setup() {
+  Serial.begin(9600);
+  cal.begin();
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-
+  cal.calibrate();
 }
