@@ -37,6 +37,7 @@ public:
 
     digitalWrite(PIN_S0, HIGH);
     digitalWrite(PIN_S1, LOW);
+    Serial.println("COl0r S3nsor configured.");
   };  // set pins
 
   int calibrate() {

@@ -8,5 +8,5 @@ void setup() {
 }
 
 void loop() {
-  cal.calibrate();
+  //cal.calibrate();
 }
