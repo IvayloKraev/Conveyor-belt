@@ -1,5 +1,5 @@
 #include "rgb_lcd.h"
-    
+#include "color.h"
 
     
  class Display {
@@ -8,9 +8,15 @@
     rgb_lcd.begin(16,2);
     rgb_lcd.clear()
    }
-   void displaystatus(int r ,int g , int b  ){
+
+  void displayblock(struct namedColor color){
     rgb_lcd.setCursor(0,0);
-    rgb_lcd.print("Blocks sorted :");
+    lcd.print(color.name);
+  }
+
+   void displayColor(struct statusColor stats[3]){  // array of 3 elements type Statuscolor
+    // rgb_lcd.setCursor(0,1);
+    // rgb_lcd.print("Blocks sorted :");
     rgb_lcd.setCursor(0,1);
     rgb_lcd.print("R:");
     rgb_lcd.print(r);

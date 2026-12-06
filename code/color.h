@@ -27,6 +27,20 @@ struct namedColor BLUE ={
   {0, 0, 255},
   3
 }
+struct namedColor NIGGER ={
+  "Nigger",
+  {165,42,42},
+  3
+}
+
+// Create struct status color - only named color and number of blocks
+
+struct statusColor{
+  struct namedColor _color ;
+  int blocks ;
+
+}
+
 // create struct for color
 // this struct should have :
 //      r,g and b values
