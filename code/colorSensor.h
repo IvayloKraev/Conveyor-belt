@@ -19,7 +19,7 @@ public:
     blueMin = 10000;
 
     redMax = 0;
-    greenMin = 0;
+    greenMin = 0; // ????
     blueMax = 0;
 
     redValue = 0;
@@ -70,6 +70,16 @@ public:
     Serial.print(" - Blue = ");
     Serial.println(blueValue);
   };  //
+
+    // TODO (students): read the current color WITHOUT changing the calibration.
+  // Use it after calibrate() has learned the min/max pulse widths.
+  // 1. Read the three raw pulse widths with getRedPW(), getGreenPW(), getBluePW().
+  // 2. Convert each one to 0-255 with map(pw, min, max, 255, 0).
+  //    A SHORT pulse means a STRONG color, so the output range is reversed.
+  // 3. Clamp each result to 0-255 with constrain(), because a new reading
+  //    can fall outside the calibrated range.
+  // 4. Wait 200 ms between the readings so the sensor can stabilize.
+  // 5. Return the three values to the caller through the reference parameters.
 
   int getRedPW() {
     // Set sensor to read Red only
