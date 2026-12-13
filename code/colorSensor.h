@@ -19,7 +19,7 @@ public:
     blueMin = 10000;
 
     redMax = 0;
-    greenMin = 0; // ????
+    greenMax = 0; // ????
     blueMax = 0;
 
     redValue = 0;
@@ -43,6 +43,15 @@ public:
   int calibrate() {
     // Read Red value
     redPW = getRedPW();
+
+    if (redPW > 0) {
+      if (redPW < redMin) {
+        redMin = redPW;
+      }
+      if (redPW > redMax) {
+        redMax = redPW;
+      }
+    }
     // Map to value from 0-255
     redValue = map(redPW, redMin, redMax, 255, 0);
     // Delay to stabilize sensor
@@ -50,6 +59,15 @@ public:
 
     // Read Green value
     greenPW = getGreenPW();
+
+    if (greenPW > 0) {
+      if (greenPW < greenMin) {
+        greenMin = greenPW;
+      }
+      if (greenPW > greenMax) {
+        greenMax = greenPW;
+      }
+    }
     // Map to value from 0-255
     greenValue = map(greenPW, greenMin, greenMax, 255, 0);
     // Delay to stabilize sensor
@@ -57,6 +75,15 @@ public:
 
     // Read Blue value
     bluePW = getBluePW();
+
+    if (bluePW > 0) {
+      if (bluePW < blueMin) {
+        redMin = redPW;
+      }
+      if (bluePW > blueMax) {
+        blueMax = bluePW;
+      }
+    }
     // Map to value from 0-255
     blueValue = map(bluePW, blueMin, blueMax, 255, 0);
     // Delay to stabilize sensor
@@ -71,15 +98,19 @@ public:
     Serial.println(blueValue);
   };  //
 
-    // TODO (students): read the current color WITHOUT changing the calibration.
-  // Use it after calibrate() has learned the min/max pulse widths.
-  // 1. Read the three raw pulse widths with getRedPW(), getGreenPW(), getBluePW().
-  // 2. Convert each one to 0-255 with map(pw, min, max, 255, 0).
-  //    A SHORT pulse means a STRONG color, so the output range is reversed.
-  // 3. Clamp each result to 0-255 with constrain(), because a new reading
-  //    can fall outside the calibrated range.
-  // 4. Wait 200 ms between the readings so the sensor can stabilize.
-  // 5. Return the three values to the caller through the reference parameters.
+  void getColorsPWM(int& redVal, int& greenVal, int& blueVal){
+    redPW = getRedPW();
+    redVal = constrain(map(redPW, redMin, redMax, 255, 0), 0, 255);
+    delay(200);
+
+    greenPW = getGreenPW();
+    greenVal = constrain(map(greenPW, greenMin, greenMax, 255, 0), 0, 255);
+    delay(200);
+
+    bluePW = getBluePW();
+    blueVal = constrain(map(bluePW, blueMin, blueMax, 255, 0), 0, 255);
+    delay(200);
+  }
 
   int getRedPW() {
     // Set sensor to read Red only
